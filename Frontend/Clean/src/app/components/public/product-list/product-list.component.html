@@ -1,0 +1,45 @@
+<div class="container">
+    <form [formGroup]="filterForm" (ngSubmit)="applyFilters()" class="filter-form">
+      <mat-form-field>
+        <input matInput formControlName="search" placeholder="Buscar productos">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Categoria</mat-label>
+        <mat-select formControlName="category">
+          @for (category of categories; track $index) {
+            <mat-option value={{category.id}}>{{category.name}}</mat-option>
+          }
+          <mat-option [value]="null"> Todos </mat-option>
+       
+        </mat-select>
+      </mat-form-field>
+      <button mat-fab extended type="submit">
+        <mat-icon>search</mat-icon>
+        Buscar
+      </button>
+    </form>    
+</div>
+
+<div class="product-container">
+  @if (errorMessage) {
+    <h3>{{errorMessage}}</h3>
+  }
+  @else {
+    @for (product of products; track $index) {
+      <div class="product-item">
+          <div class="card-sup">
+              <img src={{product.imageUrl}} alt="" class="product-img">
+          </div>
+          
+          <div class="card-inf">
+              <h3 class="product-name" >{{product.name}}</h3 >
+              <span class="product-price" > ${{product.price}} </span>
+          </div>
+        
+          
+      </div>
+  }
+  }
+   
+
+</div>

@@ -1,0 +1,52 @@
+:host{
+    max-width: 100vw;
+}
+.about-us{
+    position: relative;
+    /* Asegúrate que el contenido esté por encima del fondo */
+    z-index: 1;
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    color: white;
+  }
+  
+  .about-us::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('/assets/images/bg.png');
+    background-size: cover;  
+    background-position: center;
+    justify-content: center;
+    color: white;
+    filter: brightness(50%);
+
+  }
+  .tittle{
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .tittle h1{
+    font-family: "Lexend Exa", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 40px;
+  }
+  
+  .info{
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  

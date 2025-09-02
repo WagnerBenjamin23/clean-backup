@@ -1,0 +1,32 @@
+@if (isLoading) {
+  <mat-progress-spinner mode="indeterminate" class="spinner"></mat-progress-spinner>
+}
+<div class="content">
+  <app-save-category></app-save-category>
+  @for (category of categories; track $index) {
+      <mat-card class="card">
+           <mat-card-title class="card-item">
+              <small class="title"> NOMBRE </small>
+               {{category.name}}
+           </mat-card-title>
+           <mat-card-content class="card-item">
+              <small class="title"> DESCRIPCION </small>
+               {{category.description}}
+           </mat-card-content>
+   
+           <mat-card-actions class="card-item">
+              <small class="title"> ACCIONES </small>
+              <div class="buttons">
+                  <button mat-icon-button class="btn-card">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button class="btn-card" style="color: red;" (click)="deleteCategory(category.id)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+              </div>
+               
+           </mat-card-actions>
+      </mat-card>
+       
+   }
+</div>

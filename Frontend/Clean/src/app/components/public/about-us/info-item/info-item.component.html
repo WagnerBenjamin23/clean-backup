@@ -1,0 +1,15 @@
+<div class="info-item">
+    <img class="info-logo" [src]="logoSrc" [alt]="logoAlt">
+    @if (Array.isArray(text)) {
+        <ul>
+            @for (item of text; track $index) {
+                <li> {{item}} </li>
+            }
+        </ul>
+    }
+    @else {
+        <p> {{text}} </p>
+    }
+    
+    
+  </div>

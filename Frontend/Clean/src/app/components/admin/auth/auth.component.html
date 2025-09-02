@@ -1,0 +1,19 @@
+<div class="auth-container">
+@if (showError) {
+  <mat-error class="form-error">
+    <p>{{errorMessage}}</p>
+  </mat-error>
+}
+<form class="login" method="post" (ngSubmit)="login()">
+    <mat-form-field class="full-width form-item">
+      <input matInput placeholder="Usuario" name="username" [(ngModel)]="credentials.username">
+      <mat-icon class="form-icon">account_circle</mat-icon>
+    </mat-form-field>
+    <mat-form-field class="full-width form-item">
+      <mat-icon class="form-icon">vpn_key</mat-icon>
+      <input matInput type="password" placeholder="Contraseña" name="password" [(ngModel)]="credentials.password">
+    </mat-form-field>
+    <button mat-raised-button id="btn-login" type="submit">Iniciar sesión</button>
+  </form>
+  
+</div>

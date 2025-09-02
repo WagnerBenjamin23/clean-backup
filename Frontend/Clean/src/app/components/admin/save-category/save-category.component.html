@@ -1,0 +1,21 @@
+@if (isLoading) {
+    <mat-progress-spinner mode="indeterminate" class="spinner"></mat-progress-spinner>
+}
+<div class="form-category" >
+    <form action="" method="post" (ngSubmit)="saveCategory()">
+        <div class="form-item">
+            <label for="name"> Nombre </label>
+            <input type="text" id="name"  [(ngModel)]="newCategory.name" name="name">
+        </div>
+        <div class="form-item">
+            <label for="description"> Descripcion </label>
+            <input type="text" id="description" [(ngModel)]="newCategory.description" name="description" >
+        </div>
+ 
+        <div class="form-item">
+            <button type="submit"> Guardar </button>
+        </div>
+        
+    </form>
+    
+</div>

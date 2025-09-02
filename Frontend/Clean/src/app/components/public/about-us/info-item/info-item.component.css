@@ -1,0 +1,24 @@
+.info-item{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    text-align:left;
+    padding: 20px;
+    margin: 20px;
+    width: 250px;
+    height: 300px;
+    z-index: 1;
+    border-radius: 20px;
+    background-color: white;
+    color: black;
+    font-size: 20px;
+  }
+  ul li{
+    list-style: none;
+  }
+
+  .info-logo{
+    height: 100px;
+    width: 120px;
+  }

@@ -1,0 +1,23 @@
+<app-nav-bar></app-nav-bar>
+<section class="about-us">
+    
+    
+
+    <div class="tittle">
+        <h1>Tu socio en limpieza.</h1>
+        <h2>Brindando soluciones de limpieza de calidad a Bahía Blanca.</h2>
+    </div>
+    <div class="info">
+        @for (item of infoItems; track $index) {
+            <app-info-item
+            [logoSrc]="item.img"
+            [logoAlt]="item.imgAlt"
+            [text]="item.text"
+            >
+            </app-info-item>
+        }
+    </div>
+    
+    
+</section>
+<app-footer style="z-index: 1;"></app-footer>

@@ -1,0 +1,29 @@
+:host{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.login{
+    display: flex;
+    flex-direction: column;
+    width: 375px;
+}
+.form-icon{
+
+    position: absolute;
+    right: 8px; /* Ajusta el valor según sea necesario */
+    top: 50%; /* Ajusta el valor según sea necesario */
+    transform: translateY(-50%); /* Centra verticalmente */
+    
+}
+#btn-login{
+    background-color: #FFBA00;
+}
+.form-error{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}

@@ -1,0 +1,121 @@
+@if (isLoading) {
+    <mat-progress-spinner mode="indeterminate" class="spinner"></mat-progress-spinner>
+}
+<div class="content">
+    
+    <div class="form-product" >
+        <form action="" method="post" (ngSubmit)="saveProduct()">
+            <div class="form-item">
+                <label for="name"> Nombre </label>
+                <input type="text" id="name"  [(ngModel)]="newProduct.name" name="name" required>
+            </div>
+            <div class="form-item">
+                <label for="description"> Descripcion </label>
+                <input type="text" id="description" [(ngModel)]="newProduct.description" name="description" required >
+            </div>
+            <div class="form-item">
+                <label for="price"> Precio </label>
+                <input  type="number" name="price" id="price"  [(ngModel)]="newProduct.price" name="price" required>
+            </div>
+            <div class="form-item">
+                <label for="category">Categoría:</label>
+                <select id="category"   [(ngModel)]="selectedCategory" name="category" required>
+                    @for (category of categories; track $index) {
+                    <option [value]="category.id" [(ngModel)]="newProduct.categoryId" name="categoryId" >{{ category.name }} </option>
+                    }
+                </select>
+            </div>
+            <div class="form-item">
+                <label for="stock"> Stock </label>
+                <input type="number" id="stock" [(ngModel)]="newProduct.stock" name="stock" required="true">
+            </div>
+
+            <div class="image-upload-container">
+                <input type="file" #fileInput hidden (change)="onFileSelected($event)">
+                <button type="button" mat-raised-button  (click)="fileInput.click()">
+                  Seleccionar imagen
+                </button>
+              </div>
+
+            <div class="form-item">
+                <button type="submit" (click)="onUpload()" > Guardar </button>
+            </div>
+            
+        </form>
+        
+    </div>
+    @for (product of products; track $index) {
+
+        
+          
+        <mat-card class="card-product">
+             <mat-card-title class="card-item">
+                <small class="title">NOMBRE</small>
+                @if (!product.editing) {
+                 {{product.name}}
+                }
+                @else {
+                <input type="text" id="name" value="{{product.name}}" placeholder="{{product.name}}" [(ngModel)]="editingProduct.name" name="name">
+                }
+             </mat-card-title>
+             <mat-card-subtitle class="card-item">
+                <small class="title">PRECIO</small>
+                @if (!product.editing) {
+                 {{product.price}}
+                }
+                @else {
+                    <input  type="number" name="price" id="price"  [(ngModel)]="editingProduct.price" name="price">
+                }
+             </mat-card-subtitle>
+
+             <mat-card-content class="card-item">
+                <small class="title">DESCRIPCION</small>
+                @if (!product.editing) {
+                 {{product.description}}
+                }
+                @else {
+                    <input type="text" id="description" placeholder="{{product.description}}" [(ngModel)]="editingProduct.description" name="description" >
+                }
+             </mat-card-content>
+             <mat-card-content class="card-item">
+                @if (product.editing) {
+                    <div >
+                        <small class="title">CATEGORIA</small>
+                        <select id="category1"   [(ngModel)]="editingProduct.categoryId" name="category1" required>
+                            @for (category of categories; track $index) {
+                            <option [value]="category.id" name="categoryId" >{{ category.name }} </option>
+                            }
+                        </select>
+                    </div>
+                }
+                
+             </mat-card-content>
+         
+     
+             <mat-card-actions class="card-item">
+                
+                <small class="title">ACCIONES</small>
+                <div class="buttons"> 
+                    @if (!product.editing) {
+                    <button mat-icon-button class="btn-card" (click)="enableEdition(product)">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button class="btn-card" style="color: red;" (click)="deleteProduct(product.id)">
+                        <mat-icon>delete</mat-icon>
+                        
+                      </button>}
+                      @else {
+                        <button mat-icon-button class="btn-card" (click)="updateProduct(product)">
+                            <mat-icon>save</mat-icon>
+                          </button>
+                          <button mat-icon-button class="btn-card" style="color: red;" (click)="disableEdition(product)">
+                            <mat-icon>cancel</mat-icon>
+                          </button>
+                    }
+                    </div>
+                
+             </mat-card-actions>
+        </mat-card>
+         
+     }
+</div>

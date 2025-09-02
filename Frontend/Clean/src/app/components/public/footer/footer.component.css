@@ -1,0 +1,24 @@
+.footer{
+    height: 250px;
+    width: 100vw;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.container-sup ul li{
+    list-style: none;
+    margin: 10px;
+    
+}
+
+.container-sup ul li a {
+    text-decoration: none;
+}
+.container-sup ul{
+    display: flex;
+
+}

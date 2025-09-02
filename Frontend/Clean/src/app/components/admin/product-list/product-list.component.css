@@ -1,0 +1,112 @@
+:host{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.spinner{
+  position: absolute;
+  top: 45%;
+  left: 45%;
+}
+.card-product{
+    width: 90%;
+    display: flex;
+    flex-direction:  row;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+    
+}
+.card-item{
+    display: flex;
+    flex-direction: column;
+    justify-content:flex-start;
+    align-items:start;
+    padding: 0px;
+    height: 70px;
+}
+.buttons{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.btn-card{
+    border: none;
+    background-color: white;
+}
+.content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+.title{
+    font-size: 10px;
+    color: gray;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-product form{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    flex-wrap: wrap;
+
+  }
+  .form-item{
+    margin: 5px;
+  }
+  
+  .form-product label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .form-product input[type="text"],
+  .form-product input[type="number"],
+  .form-product select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+  .form-product input[type="number"]{
+    width: 75px;
+  }
+  
+  .form-product button {
+ 
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #FFBA00;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    height: 45px;
+    position: relative;
+    top: 5px;
+  }
+  
+  .form-product button:hover {
+    background-color: #b1850d;
+  }

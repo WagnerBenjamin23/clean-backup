@@ -1,0 +1,9 @@
+.carousel-item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.carousel-item img {
+    max-width: 100vw;
+    max-height: 80vh;
+}
